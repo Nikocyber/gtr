@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakı 2040 | İnnovativ Baş Plan</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="shortcut icon" href="ar.png" type="image/x-icon">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #00ffd5;
+            --bg: #0b0f13;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent: #151c24;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Naviqasiya */
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 15, 19, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+        .logo span { color: var(--primary); }
+
+        .nav-links a {
+            color: white; text-decoration: none;
+            margin-left: 25px; font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Bölməsi */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            background: linear-gradient(to right, var(--bg) 40%, transparent),
+                        url('https://unsplash.com');
+            background-size: cover;
+        }
+
+        .hero-content h1 { font-size: clamp(40px, 7vw, 70px); line-height: 1.1; margin-bottom: 20px; }
+        .hero-content h1 span { color: var(--primary); }
+        .hero-content p { font-size: 18px; opacity: 0.8; max-width: 600px; margin-bottom: 30px; }
+
+        /* Kartlar (Parkinq & Enerji) */
+        .grid-section {
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 213, 0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: var(--accent);
+            border-color: var(--primary);
+        }
+
+        .badge { font-size: 11px; background: rgba(0, 255, 213, 0.1); color: var(--primary); padding: 5px 10px; border-radius: 5px; margin-bottom: 20px; display: inline-block; font-weight: bold; }
+        
+        /* Rəqəmsal Xəritə */
+        .map-section { padding: 80px 8%; text-align: center; }
+        .map-box {
+            width: 100%; height: 450px;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-top: 40px;
+            border: 2px solid var(--accent);
+        }
+        .map-box iframe {
+            width: 100%; height: 100%;
+            filter: invert(90%) hue-rotate(180deg) brightness(0.7);
+        }
+
+        /* Təklif Formu */
+        .form-section {
+            padding: 100px 8%;
+            background: #0d1218;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            width: 100%; max-width: 600px;
+            background: var(--accent);
+            padding: 50px;
+            border-radius: 30px;
+        }
+
+        .form-container h2 { margin-bottom: 30px; text-align: center; }
+        
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-size: 14px; opacity: 0.7; }
+        .input-group input, .input-group textarea {
+            width: 100%; padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+        }
+
+        .input-group input:focus { border-color: var(--primary); }
+
+        .submit-btn {
+            width: 100%; padding: 15px;
+            background: var(--primary);
+            color: #000; border: none;
+            border-radius: 10px; font-weight: 700;
+            cursor: pointer; transition: 0.3s;
+        }
+
+        .submit-btn:hover { box-shadow: 0 0 20px rgba(0, 255, 213, 0.4); transform: scale(1.02); }
+
+        footer { padding: 40px; text-align: center; opacity: 0.4; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Bakı Baş Planı<span>2040</span></div>
+        <div class="nav-links">
+            <a href="#vision">Vizyon</a>
+            <a href="#map">Xəritə</a>
+            <a href="#contact">Təklif Göndər</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h4 style="color: var(--primary); letter-spacing: 5px; margin-bottom: 10px;">MASTER PLAN 2040</h4>
+            <h1>Bakının Yeni <br><span>Rəqəmsal</span> Erası</h1>
+            <p>Çoxmərkəzli şəhər modeli, alternativ enerji və süni intellekt əsaslı idarəetmə ilə gələcəyin paytaxtını bu gün dizayn edirik.</p>
+            <a href="#contact" class="submit-btn" style="text-decoration: none; padding: 15px 40px; display: inline-block; width: auto;">Təklif Ver</a>
+        </div>
+    </header>
+
+    <section id="vision" class="grid-section">
+        <!-- Ağıllı Parkinq -->
+        <div class="card">
+            <div class="badge">SMART CITY </div>
+            <img src="smart.png" alt="" width="300px">
+            <h3>Ağıllı Parkinq</h3>
+            <p>Şəhərin 8 alt-mərkəzində qurulan süni intellektli sensorlar vasitəsilə sürücülər real vaxtda boş yerləri tapır.</p>
+        </div>
+
+        <!-- Yaşıl Enerji -->
+        <div class="card">
+            <div class="badge">GREEN ENERGY</div>
+            <h3>Yaşıl Enerji Şəbəkəsi</h3>
+            <p>Xəzər dənizindəki külək turbinləri paytaxtın elektrik ehtiyacının 45%-ni təmin edən bərpa olunan mənbədir.</p>
+        </div>
+
+        <!-- Rəqəmsal Əkiz -->
+        <div class="card">
+            <div class="badge">DIGITAL TWIN</div>
+            <h3>Rəqəmsal Əkiz</h3>
+            <p>Şəhərin bütün infrastrukturu rəqəmsal simulyasiya vasitəsilə idarə olunaraq fövqəladə hallara hazır vəziyyətə gətirilir.</p>
+        </div>
+    </section>
+
+    <section id="map" class="map-section">
+        <h2>İnteraktiv <span>Rəqəmsal</span> Xəritə</h2>
+        <p>Bakı Baş Planının inkişaf zonalarını canlı xəritə üzərindən izləyin.</p>
+        <div class="map-box">
+            <iframe 
+                src="https://bakuwhitecity.com/az/bas-plan" 
+                allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <section id="contact" class="form-section">
+        <div class="form-container">
+            <h2>Layihəyə <span>Təklifini</span> Bildir</h2>
+            <form action="#">
+                <div class="input-group">
+                    <label>Ad və Soyad</label>
+                    <input type="text" placeholder="Adınızı daxil edin..." required>
+                </div>
+                <div class="input-group">
+                    <label>E-poçt Ünvanı</label>
+                    <input type="email" placeholder="example@mail.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Təklifiniz (Şəhərsalma, Enerji, Parkinq və s.)</label>
+                    <textarea rows="5" placeholder="Fikirlərinizi bizimlə bölüşün..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Təklifi Göndər</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026-2040 | Bakı Şəhərinin İnkişafı üzrə Dövlətşəhərsalma Layihəsi</p>
+    </footer>
+
+</body>
+</html>
